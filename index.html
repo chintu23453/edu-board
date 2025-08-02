@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduBoard - Student Progress Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pastel-blue': '#E3F2FD',
+                        'primary-blue': '#2196F3',
+                        'dark-blue': '#1976D2'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="flex h-screen">
+        <!-- Sidebar Navigation -->
+        <nav class="bg-white shadow-lg w-64 flex-shrink-0 hidden md:block">
+            <div class="p-6">
+                <h1 class="text-2xl font-bold text-primary-blue mb-8">EduBoard</h1>
+                <ul class="space-y-4">
+                    <li>
+                        <a href="#dashboard" class="flex items-center space-x-3 text-primary-blue bg-pastel-blue px-4 py-3 rounded-lg font-medium">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#subjects" class="flex items-center space-x-3 text-gray-600 hover:text-primary-blue hover:bg-pastel-blue px-4 py-3 rounded-lg transition-colors">
+                            <i class="fas fa-book"></i>
+                            <span>Subjects</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#attendance" class="flex items-center space-x-3 text-gray-600 hover:text-primary-blue hover:bg-pastel-blue px-4 py-3 rounded-lg transition-colors">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Attendance</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#profile" class="flex items-center space-x-3 text-gray-600 hover:text-primary-blue hover:bg-pastel-blue px-4 py-3 rounded-lg transition-colors">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#settings" class="flex items-center space-x-3 text-gray-600 hover:text-primary-blue hover:bg-pastel-blue px-4 py-3 rounded-lg transition-colors">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col">
+            <!-- Top Navbar -->
+            <header class="bg-white shadow-sm px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <!-- Mobile menu button -->
+                    <button class="md:hidden text-gray-600 hover:text-primary-blue">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h2 class="text-xl font-semibold text-gray-800">Dashboard</h2>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="relative text-gray-600 hover:text-primary-blue transition-colors">
+                        <i class="fas fa-bell text-xl"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                    </button>
+                    <div class="flex items-center space-x-3">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" 
+                             alt="Student Avatar" 
+                             class="w-10 h-10 rounded-full object-cover">
+                        <span class="text-gray-800 font-medium">Nuthi Pranav</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="flex-1 p-6 overflow-y-auto">
+                <!-- Overview Cards Section -->
+                <section id="dashboard" class="mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Overview</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <article class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-600 text-sm font-medium">GPA</p>
+                                    <p class="text-3xl font-bold text-primary-blue">7.00</p>
+                                </div>
+                                <div class="bg-pastel-blue p-3 rounded-full">
+                                    <i class="fas fa-graduation-cap text-primary-blue text-xl"></i>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-600 text-sm font-medium">Attendance</p>
+                                    <p class="text-3xl font-bold text-green-600">95%</p>
+                                </div>
+                                <div class="bg-green-100 p-3 rounded-full">
+                                    <i class="fas fa-calendar-check text-green-600 text-xl"></i>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-600 text-sm font-medium">Assignments Due</p>
+                                    <p class="text-3xl font-bold text-orange-600">0</p>
+                                </div>
+                                <div class="bg-orange-100 p-3 rounded-full">
+                                    <i class="fas fa-tasks text-orange-600 text-xl"></i>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-600 text-sm font-medium">Total Credits</p>
+                                    <p class="text-3xl font-bold text-purple-600">78</p>
+                                </div>
+                                <div class="bg-purple-100 p-3 rounded-full">
+                                    <i class="fas fa-certificate text-purple-600 text-xl"></i>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Progress Table Section -->
+                <section id="subjects" class="mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Subject Progress</h3>
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Subject</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Progress</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Grade</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Credits</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <div class="flex-shrink-0 h-10 w-10">
+                                                    <div class="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
+                                                        <i class="fas fa-code text-primary-blue"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="ml-4">
+                                                    <div class="text-sm font-medium text-gray-900">Computer Science</div>
+                                                    <div class="text-sm text-gray-500">CS101</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <div class="w-full bg-gray-200 rounded-full h-2 mr-3">
+                                                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full" style="width: 85%"></div>
+                                                </div>
+                                                <span class="text-sm text-gray-900">85%</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">A</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">4</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <div class="flex-shrink-0 h-10 w-10">
+                                                    <div class="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center">
+                                                        <i class="fas fa-calculator text-green-600"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="ml-4">
+                                                    <div class="text-sm font-medium text-gray-900">Mathematics</div>
+                                                    <div class="text-sm text-gray-500">MATH201</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <div class="w-full bg-gray-200 rounded-full h-2 mr-3">
+                                                    <div class="bg-gradient-to-r from-green-500 to-green-600 h-2 rounded-full" style="width: 92%"></div>
+                                                </div>
+                                                <span class="text-sm text-gray-900">92%</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">A+</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">3</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <div class="flex-shrink-0 h-10 w-10">
+                                                    <div class="h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center">
+                                                        <i class="fas fa-flask text-purple-600"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="ml-4">
+                                                    <div class="text-sm font-medium text-gray-900">Physics</div>
+                                                    <div class="text-sm text-gray-500">PHY101</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <div class="w-full bg-gray-200 rounded-full h-2 mr-3">
+                                                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 h-2 rounded-full" style="width: 78%"></div>
+                                                </div>
+                                                <span class="text-sm text-gray-900">78%</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">B+</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">4</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Upcoming Deadlines Section -->
+                    <section id="attendance">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Upcoming Deadlines</h3>
+                        <div class="space-y-4">
+                            <article class="bg-white rounded-lg shadow-md p-6 border-l-4 border-orange-500">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-medium text-gray-900">Data Structures Assignment</h4>
+                                    <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">Due Today</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-3">Implement a binary search tree with insertion and deletion operations</p>
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <i class="fas fa-clock mr-2"></i>
+                                    <span>Due: Dec 15, 2024</span>
+                                </div>
+                            </article>
+
+                            <article class="bg-white rounded-lg shadow-md p-6 border-l-4 border-yellow-500">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-medium text-gray-900">Calculus Midterm</h4>
+                                    <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">Due Tomorrow</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-3">Differential equations and integration techniques</p>
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <i class="fas fa-clock mr-2"></i>
+                                    <span>Due: Dec 16, 2024</span>
+                                </div>
+                            </article>
+
+                            <article class="bg-white rounded-lg shadow-md p-6 border-l-4 border-blue-500">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-medium text-gray-900">Physics Lab Report</h4>
+                                    <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">Due in 3 days</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-3">Wave mechanics and interference patterns</p>
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <i class="fas fa-clock mr-2"></i>
+                                    <span>Due: Dec 18, 2024</span>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <!-- Student Profile Info Section -->
+                    <section id="profile">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Student Profile</h3>
+                        <article class="bg-white rounded-lg shadow-md p-6">
+                            <div class="flex items-center mb-6">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" 
+                                     alt="Student Profile Picture" 
+                                     class="w-20 h-20 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="text-xl font-semibold text-gray-900">Pranav</h4>
+                                    <p class="text-gray-600">Computer Science & Design</p>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-pastel-blue rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-id-card text-primary-blue text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500">Roll Number</p>
+                                        <p class="font-medium text-gray-900">21Bk1a7439</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-pastel-blue rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-envelope text-primary-blue text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500">Email</p>
+                                        <p class="font-medium text-gray-900">pranav@university.edu</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-pastel-blue rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-university text-primary-blue text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500">College</p>
+                                        <p class="font-medium text-gray-900">University of Technology</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-pastel-blue rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-graduation-cap text-primary-blue text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500">Department</p>
+                                        <p class="font-medium text-gray-900">Computer Science & Engineering</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-pastel-blue rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-calendar text-primary-blue text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500">Year</p>
+                                        <p class="font-medium text-gray-900">2025 passed out </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </section>
+                </div>
+                
+                <!-- Settings Section -->
+                <section id="settings" class="mt-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Settings</h3>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="space-y-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Email Notifications</h4>
+                                    <p class="text-sm text-gray-600">Receive updates about assignments and grades</p>
+                                </div>
+                                <button class="bg-primary-blue text-white px-4 py-2 rounded-lg hover:bg-dark-blue transition-colors">
+                                    <i class="fas fa-toggle-on mr-2"></i>
+                                    Enabled
+                                </button>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Dark Mode</h4>
+                                    <p class="text-sm text-gray-600">Switch to dark theme</p>
+                                </div>
+                                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors">
+                                    <i class="fas fa-toggle-off mr-2"></i>
+                                    Disabled
+                                </button>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Privacy Settings</h4>
+                                    <p class="text-sm text-gray-600">Manage your privacy preferences</p>
+                                </div>
+                                <button class="bg-primary-blue text-white px-4 py-2 rounded-lg hover:bg-dark-blue transition-colors">
+                                    <i class="fas fa-shield-alt mr-2"></i>
+                                    Configure
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="fixed inset-0 bg-gray-600 bg-opacity-75 z-50 hidden" id="mobile-menu">
+        <div class="fixed inset-y-0 left-0 max-w-xs w-full bg-white shadow-xl">
+            <div class="flex items-center justify-between p-6 border-b">
+                <h1 class="text-2xl font-bold text-primary-blue">EduBoard</h1>
+                <button class="text-gray-600 hover:text-primary-blue" onclick="toggleMobileMenu()">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <nav class="p-6">
+                <ul class="space-y-4">
+                    <li>
+                        <a href="#dashboard" class="flex items-center space-x-3 text-primary-blue bg-pastel-blue px-4 py-3 rounded-lg font-medium">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#subjects" class="flex items-center space-x-3 text-gray-600 hover:text-primary-blue hover:bg-pastel-blue px-4 py-3 rounded-lg transition-colors">
+                            <i class="fas fa-book"></i>
+                            <span>Subjects</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#attendance" class="flex items-center space-x-3 text-gray-600 hover:text-primary-blue hover:bg-pastel-blue px-4 py-3 rounded-lg transition-colors">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Attendance</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#profile" class="flex items-center space-x-3 text-gray-600 hover:text-primary-blue hover:bg-pastel-blue px-4 py-3 rounded-lg transition-colors">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#settings" class="flex items-center space-x-3 text-gray-600 hover:text-primary-blue hover:bg-pastel-blue px-4 py-3 rounded-lg transition-colors">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <script>
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Smooth scrolling and navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu button
+            const mobileMenuButton = document.querySelector('button.md\\:hidden');
+            if (mobileMenuButton) {
+                mobileMenuButton.addEventListener('click', toggleMobileMenu);
+            }
+
+            // Navigation links
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    
+                    if (targetSection) {
+                        // Smooth scroll to section
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        
+                        // Update active navigation state
+                        updateActiveNavigation(this);
+                        
+                        // Close mobile menu if open
+                        const mobileMenu = document.getElementById('mobile-menu');
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+
+            // Function to update active navigation
+            function updateActiveNavigation(activeLink) {
+                // Remove active state from all links
+                navLinks.forEach(link => {
+                    link.classList.remove('text-primary-blue', 'bg-pastel-blue');
+                    link.classList.add('text-gray-600');
+                    link.classList.remove('font-medium');
+                });
+                
+                // Add active state to clicked link
+                activeLink.classList.remove('text-gray-600');
+                activeLink.classList.add('text-primary-blue', 'bg-pastel-blue', 'font-medium');
+            }
+
+            // Handle scroll to update active navigation based on visible section
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('section[id]');
+                const navLinks = document.querySelectorAll('nav a[href^="#"]');
+                
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (window.pageYOffset >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('text-primary-blue', 'bg-pastel-blue', 'font-medium');
+                    link.classList.add('text-gray-600');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.remove('text-gray-600');
+                        link.classList.add('text-primary-blue', 'bg-pastel-blue', 'font-medium');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html> 
